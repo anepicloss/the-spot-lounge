@@ -26,28 +26,30 @@
 </head>
 <body class="antialiased selection:bg-white selection:text-black">
 
-  <!-- Centered-Logo Navbar -->
+  <!-- Perfectly Aligned 3-Column Header -->
   <header class="sticky top-0 z-50 bg-[#090909]/90 backdrop-blur-md border-b border-neutral-900">
-    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
-      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-neutral-300">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between md:grid md:grid-cols-3">
+      <!-- Left Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-neutral-300 justify-self-start">
         <a href="#about" class="hover:text-white transition">About</a>
         <a href="#menu" class="hover:text-white transition">Menu</a>
       </nav>
 
-      <a href="#" class="text-lg md:text-xl font-black tracking-[0.2em] uppercase text-white">
+      <!-- Center Logo -->
+      <a href="#" class="text-lg md:text-xl font-black tracking-[0.2em] uppercase text-white md:justify-self-center whitespace-nowrap">
         THE <span class="accent-text">SPOT</span>
       </a>
 
-      <div class="flex items-center gap-5">
+      <!-- Right Nav + Mode Toggle -->
+      <div class="flex items-center gap-5 justify-self-end">
         <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-neutral-300">
           <a href="#gallery" class="hover:text-white transition">Gallery</a>
           <a href="#contact" class="hover:text-white transition">Contact</a>
         </nav>
-        <!-- THE TWIST: Classic / Speakeasy Mode Switch -->
         <button
           id="mode-btn"
           onclick="toggleMode()"
-          class="text-[11px] font-semibold px-3 py-1.5 rounded-full border border-neutral-800 bg-neutral-900/80 text-neutral-200 hover:border-neutral-600 transition"
+          class="text-[11px] font-semibold px-3 py-1.5 rounded-full border border-neutral-800 bg-neutral-900/80 text-neutral-200 hover:border-neutral-600 transition whitespace-nowrap"
         >
           🍸 Speakeasy Mode
         </button>
@@ -149,46 +151,8 @@
     </div>
   </section>
 
-  <!-- 4. UPCOMING EVENTS (Interactive Calendar + Event Details) -->
-  <section id="events" class="py-24 px-6 border-t border-neutral-900">
-    <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-12">
-        <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Upcoming Events</h2>
-        <p class="text-xs md:text-sm text-neutral-400 max-w-lg mx-auto">
-          From live music nights to cellar tastings and celebrations, there’s always something exciting happening at The Spot.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-12 gap-6 items-stretch">
-        <div class="md:col-span-5 bg-[#111111] border border-neutral-800 rounded-xl p-5">
-          <div class="mb-4">
-            <h3 class="text-sm font-bold text-white flex items-center gap-2">📅 Event Calendar</h3>
-            <p class="text-[11px] text-neutral-500">Select a highlighted date to view events</p>
-          </div>
-          <div class="text-center text-xs font-semibold text-neutral-200 mb-3">December 2026</div>
-          <div class="grid grid-cols-7 gap-1 text-center text-[10px] text-neutral-500 mb-2">
-            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-          </div>
-          <div id="calendar-days" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
-        </div>
-
-        <div class="md:col-span-7 bg-[#111111] border border-neutral-800 rounded-xl p-6 flex flex-col justify-between">
-          <div>
-            <h3 id="event-date-heading" class="text-sm font-bold text-white mb-4">Events for December 12, 2026</h3>
-            <div id="event-detail-box" class="border border-neutral-800 rounded-lg p-6 bg-[#0b0b0b] text-center"></div>
-          </div>
-          <div class="mt-5 flex justify-end">
-            <button onclick="bookSelectedEvent()" class="btn-primary text-xs font-semibold px-5 py-2.5 rounded-md">
-              RSVP / Book for This Night
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. OUR GALLERY (9-Photo Filterable Grid Using All Remaining Photos) -->
-  <section id="gallery" class="py-24 px-6 border-t border-neutral-900 bg-[#0c0c0c]">
+  <!-- 4. OUR GALLERY (9-Photo Filterable Grid) -->
+  <section id="gallery" class="py-24 px-6 border-t border-neutral-900 bg-[#090909]">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-10">
         <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Our Gallery</h2>
@@ -270,13 +234,13 @@
     </div>
   </section>
 
-  <!-- 6. CONTACT & RESERVATIONS (151-153 Bleecker St, New York, NY 10012) -->
-  <section id="contact" class="py-24 px-6 border-t border-neutral-900">
+  <!-- 5. CONTACT & RESERVATIONS (151-153 Bleecker St, New York, NY 10012) -->
+  <section id="contact" class="py-24 px-6 border-t border-neutral-900 bg-[#0c0c0c]">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-14">
         <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Contact &amp; Reservations</h2>
         <p class="text-xs md:text-sm text-neutral-400 max-w-lg mx-auto">
-          Make a reservation, inquire about private events in our barrel cellar or greenhouse, or get in touch. We’d love to welcome you to The Spot.
+          Make a reservation, inquire about private dining in our barrel cellar or greenhouse, or get in touch. We’d love to welcome you to The Spot.
         </p>
       </div>
 
@@ -373,7 +337,7 @@
 
             <div>
               <label class="block text-[11px] text-neutral-400 mb-1">Special Requests</label>
-              <textarea id="res-notes" name="message" rows="3" placeholder="Seating preference (Greenhouse, Main Room, Cellar), allergies, or event notes..." class="w-full px-3.5 py-2.5 rounded-md bg-[#090909] border border-neutral-800 text-white text-xs outline-none focus:border-white"></textarea>
+              <textarea id="res-notes" name="message" rows="3" placeholder="Seating preference (Greenhouse, Main Room, Cellar), allergies, or notes..." class="w-full px-3.5 py-2.5 rounded-md bg-[#090909] border border-neutral-800 text-white text-xs outline-none focus:border-white"></textarea>
             </div>
 
             <button type="submit" class="w-full btn-primary text-xs font-bold py-3 rounded-md">
@@ -385,7 +349,7 @@
     </div>
   </section>
 
-  <!-- 7. FOOTER -->
+  <!-- 6. FOOTER -->
   <footer class="py-16 px-6 border-t border-neutral-900 bg-[#070707] text-xs text-neutral-400">
     <div class="max-w-6xl mx-auto grid sm:grid-cols-2 md:grid-cols-4 gap-10 pb-12 border-b border-neutral-900">
       <div>
@@ -418,7 +382,7 @@
 
       <div>
         <p class="text-white font-bold uppercase tracking-wider mb-3">Newsletter</p>
-        <p class="mb-3">Subscribe to receive updates on events, special offers, and more.</p>
+        <p class="mb-3">Subscribe to receive updates on private tastings, special offers, and more.</p>
         <form action="https://api.web3forms.com/submit" method="POST" class="space-y-2">
           <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY_HERE">
           <input type="hidden" name="subject" value="Newsletter Signup — The Spot">
@@ -447,7 +411,7 @@
       renderMenu(currentMenuTab);
     }
 
-    // 2. Hero Slider (Uses Your Real Photos)
+    // 2. Hero Slider
     const heroSlides = [
       {
         img: 'images/coupe-cocktail.jpg',
@@ -547,77 +511,7 @@
       `).join('');
     }
 
-    // 4. Interactive December 2026 Calendar
-    const decEvents = {
-      12: { title: 'Late-Night Vinyl & Craft Cocktail Session', time: '8:00 PM – 12:00 AM', desc: 'Live vinyl DJ spinning soul & deep house alongside Bleecker St. Old Fashioneds.' },
-      18: { title: 'Live Acoustic Jazz Trio', time: '7:30 PM – 10:30 PM', desc: 'Intimate upright bass, sax, and piano in the main dining room. No cover with dinner.' },
-      19: { title: 'Barrel Cellar Wine & Oyster Tasting', time: '6:30 PM – 9:30 PM', desc: 'Private underground cellar tasting pairing champagne with East Coast oysters.' },
-      24: { title: 'Christmas Eve Candlelight Supper', time: '5:00 PM – 10:00 PM', desc: 'Special prix-fixe holiday dinner and winter reserve wine pairings.' },
-      31: { title: 'New Year’s Eve Speakeasy Countdown', time: '8:00 PM – 1:00 AM', desc: 'Five-course tasting menu, midnight champagne toast, and live DJ.' }
-    };
-
-    let selectedDay = 12;
-
-    function buildCalendar() {
-      const container = document.getElementById('calendar-days');
-      let html = '';
-      for (let b = 0; b < 2; b++) html += '<span></span>';
-      for (let day = 1; day <= 31; day++) {
-        const hasEvent = Boolean(decEvents[day]);
-        const isSelected = day === selectedDay;
-        html += `
-          <button
-            onclick="selectCalendarDay(${day})"
-            class="py-1.5 rounded-md text-xs transition relative ${
-              isSelected
-                ? 'bg-white text-black font-bold'
-                : hasEvent
-                  ? 'text-white font-semibold bg-neutral-800 hover:bg-neutral-700'
-                  : 'text-neutral-500 hover:bg-neutral-900'
-            }"
-          >
-            ${day}
-            ${hasEvent && !isSelected ? '<span class="block w-1 h-1 rounded-full bg-amber-400 mx-auto mt-0.5"></span>' : ''}
-          </button>
-        `;
-      }
-      container.innerHTML = html;
-      renderEventBox(selectedDay);
-    }
-
-    function selectCalendarDay(day) {
-      selectedDay = day;
-      buildCalendar();
-    }
-
-    function renderEventBox(day) {
-      const ev = decEvents[day];
-      document.getElementById('event-date-heading').textContent = `Events for December ${day}, 2026`;
-      const box = document.getElementById('event-detail-box');
-      if (ev) {
-        box.innerHTML = `
-          <p class="text-[11px] uppercase tracking-widest accent-text font-bold mb-1">${ev.time}</p>
-          <h4 class="text-base font-bold text-white mb-2">${ev.title}</h4>
-          <p class="text-xs text-neutral-400 leading-relaxed">${ev.desc}</p>
-        `;
-      } else {
-        box.innerHTML = `
-          <div class="text-2xl mb-2">🍸</div>
-          <p class="text-sm font-semibold text-white mb-1">No special ticketed event scheduled</p>
-          <p class="text-xs text-neutral-500">Regular dinner &amp; cocktail lounge service open! Reserve a table or check another highlighted date.</p>
-        `;
-      }
-    }
-
-    function bookSelectedEvent() {
-      const ev = decEvents[selectedDay];
-      const dayStr = String(selectedDay).padStart(2, '0');
-      document.getElementById('res-date').value = `2026-12-${dayStr}`;
-      document.getElementById('res-notes').value = ev ? `Attending: ${ev.title} (${ev.time})` : `Dinner reservation for December ${selectedDay}, 2026.`;
-      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // 5. Gallery Filter
+    // 4. Gallery Filter
     function filterGallery(cat, btn) {
       document.querySelectorAll('.g-tab').forEach(b => {
         b.className = 'g-tab px-4 py-1.5 rounded-md text-xs font-semibold bg-neutral-900 text-neutral-400 border border-neutral-800';
@@ -630,7 +524,6 @@
     }
 
     renderMenu('starters');
-    buildCalendar();
   </script>
 </body>
 </html>
