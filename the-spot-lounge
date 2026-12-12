@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-mode="classic">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE SPOT | Craft Cocktails &amp; Modern Dining — Bleecker St, NYC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #ffffff;
+      --accent-text: #09090b;
+      --glow: rgba(255, 255, 255, 0.08);
+    }
+    html[data-mode="speakeasy"] {
+      --accent: #d4af37;
+      --accent-text: #09090b;
+      --glow: rgba(212, 175, 55, 0.22);
+    }
+    body { font-family: 'Inter', sans-serif; background-color: #090909; color: #f5f5f5; }
+    .btn-primary { background-color: var(--accent); color: var(--accent-text); transition: all 0.25s ease; }
+    .btn-primary:hover { opacity: 0.9; }
+    .accent-text { color: var(--accent); transition: color 0.25s ease; }
+    .speakeasy-glow { box-shadow: 0 0 50px var(--glow); transition: box-shadow 0.35s ease; }
+  </style>
+</head>
+<body class="antialiased selection:bg-white selection:text-black">
+
+  <!-- Centered-Logo Navbar -->
+  <header class="sticky top-0 z-50 bg-[#090909]/90 backdrop-blur-md border-b border-neutral-900">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-neutral-300">
+        <a href="#about" class="hover:text-white transition">About</a>
+        <a href="#menu" class="hover:text-white transition">Menu</a>
+      </nav>
+
+      <a href="#" class="text-lg md:text-xl font-black tracking-[0.2em] uppercase text-white">
+        THE <span class="accent-text">SPOT</span>
+      </a>
+
+      <div class="flex items-center gap-5">
+        <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-neutral-300">
+          <a href="#gallery" class="hover:text-white transition">Gallery</a>
+          <a href="#contact" class="hover:text-white transition">Contact</a>
+        </nav>
+        <!-- THE TWIST: Classic / Speakeasy Mode Switch -->
+        <button
+          id="mode-btn"
+          onclick="toggleMode()"
+          class="text-[11px] font-semibold px-3 py-1.5 rounded-full border border-neutral-800 bg-neutral-900/80 text-neutral-200 hover:border-neutral-600 transition"
+        >
+          🍸 Speakeasy Mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO CAROUSEL (Powered by Your Real Photos) -->
+  <section class="relative min-h-[82vh] flex items-center justify-center text-center px-6 py-24 overflow-hidden border-b border-neutral-900">
+    <img
+      id="hero-img"
+      src="images/coupe-cocktail.jpg"
+      alt="Craft Cocktails at The Spot"
+      class="absolute inset-0 w-full h-full object-cover opacity-50 transition-opacity duration-500"
+    />
+    <div id="hero-overlay" class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-[#090909]"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto">
+      <p id="hero-eyebrow" class="text-xs md:text-sm text-neutral-200 tracking-wide mb-3">
+        Artfully Mixed and Masterfully Served
+      </p>
+      <h1 id="hero-title" class="text-5xl sm:text-6xl md:text-7xl font-black tracking-tight uppercase text-white mb-5 drop-shadow-lg">
+        CRAFT COCKTAILS
+      </h1>
+      <p id="hero-sub" class="text-sm md:text-base text-neutral-200 max-w-xl mx-auto mb-9 leading-relaxed">
+        Our mixologists create signature drinks using premium spirits and fresh ingredients.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-3 mb-14">
+        <a href="#contact" class="btn-primary text-xs font-semibold px-6 py-3 rounded-md">
+          Make a Reservation
+        </a>
+        <a href="#menu" class="border border-neutral-500 hover:border-white bg-black/60 text-white text-xs font-semibold px-6 py-3 rounded-md transition">
+          View Our Menu
+        </a>
+      </div>
+
+      <!-- 3 Carousel Dots -->
+      <div class="flex justify-center gap-2">
+        <button onclick="setSlide(0)" class="hero-dot w-5 h-1.5 rounded-full bg-white transition-all"></button>
+        <button onclick="setSlide(1)" class="hero-dot w-2 h-1.5 rounded-full bg-neutral-500 hover:bg-neutral-300 transition-all"></button>
+        <button onclick="setSlide(2)" class="hero-dot w-2 h-1.5 rounded-full bg-neutral-500 hover:bg-neutral-300 transition-all"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. OUR STORY (Skyline Lounge Photo) -->
+  <section id="about" class="py-24 px-6 max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-6 space-y-4">
+        <h2 class="text-2xl md:text-3xl font-bold text-white">Our Story</h2>
+        <p class="text-sm text-neutral-400 leading-relaxed">
+          Founded on Bleecker Street, The Spot quickly became Greenwich Village’s favorite destination for exceptional cuisine and handcrafted cocktails. We’ve created a space where friends gather, memories are made, and every visit feels special.
+        </p>
+        <p class="text-sm text-neutral-400 leading-relaxed">
+          Our team of passionate chefs and mixologists craft each dish and drink with care, using only the finest locally sourced ingredients to create unforgettable flavors that keep our guests coming back for more.
+        </p>
+      </div>
+
+      <div class="md:col-span-6">
+        <div class="aspect-[16/10] rounded-xl overflow-hidden border border-neutral-800 speakeasy-glow">
+          <img
+            src="images/skyline-lounge.jpg"
+            alt="The Spot Dining Room and NYC Skyline View"
+            class="w-full h-full object-cover hover:scale-105 transition duration-500"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. OUR MENU (5 Working Tabs) -->
+  <section id="menu" class="py-24 px-6 border-t border-neutral-900 bg-[#0c0c0c]">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Our Menu</h2>
+        <p class="text-xs md:text-sm text-neutral-400 max-w-lg mx-auto">
+          We source the finest seasonal ingredients to craft dishes that delight the senses. Our menu changes regularly to showcase the best flavors of each season.
+        </p>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 mb-8" id="menu-tabs">
+        <button onclick="switchMenu('starters', this)" class="m-tab px-4 py-2 rounded-md text-xs font-semibold bg-neutral-800 text-white border border-neutral-700">Starters</button>
+        <button onclick="switchMenu('mains', this)" class="m-tab px-4 py-2 rounded-md text-xs font-semibold text-neutral-400 hover:text-white border border-transparent">Main Dishes</button>
+        <button onclick="switchMenu('sides', this)" class="m-tab px-4 py-2 rounded-md text-xs font-semibold text-neutral-400 hover:text-white border border-transparent">Sides</button>
+        <button onclick="switchMenu('drinks', this)" class="m-tab px-4 py-2 rounded-md text-xs font-semibold text-neutral-400 hover:text-white border border-transparent">Drinks</button>
+        <button onclick="switchMenu('desserts', this)" class="m-tab px-4 py-2 rounded-md text-xs font-semibold text-neutral-400 hover:text-white border border-transparent">Desserts</button>
+      </div>
+
+      <!-- 2-Column Dark Menu Cards -->
+      <div id="menu-grid" class="grid sm:grid-cols-2 gap-4"></div>
+
+      <div class="text-center mt-9">
+        <a href="#contact" class="btn-primary inline-block text-xs font-semibold px-6 py-3 rounded-md">
+          Reserve for Dinner →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. UPCOMING EVENTS (Interactive Calendar + Event Details) -->
+  <section id="events" class="py-24 px-6 border-t border-neutral-900">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Upcoming Events</h2>
+        <p class="text-xs md:text-sm text-neutral-400 max-w-lg mx-auto">
+          From live music nights to cellar tastings and celebrations, there’s always something exciting happening at The Spot.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-6 items-stretch">
+        <div class="md:col-span-5 bg-[#111111] border border-neutral-800 rounded-xl p-5">
+          <div class="mb-4">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">📅 Event Calendar</h3>
+            <p class="text-[11px] text-neutral-500">Select a highlighted date to view events</p>
+          </div>
+          <div class="text-center text-xs font-semibold text-neutral-200 mb-3">December 2026</div>
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] text-neutral-500 mb-2">
+            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+          </div>
+          <div id="calendar-days" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+        </div>
+
+        <div class="md:col-span-7 bg-[#111111] border border-neutral-800 rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 id="event-date-heading" class="text-sm font-bold text-white mb-4">Events for December 12, 2026</h3>
+            <div id="event-detail-box" class="border border-neutral-800 rounded-lg p-6 bg-[#0b0b0b] text-center"></div>
+          </div>
+          <div class="mt-5 flex justify-end">
+            <button onclick="bookSelectedEvent()" class="btn-primary text-xs font-semibold px-5 py-2.5 rounded-md">
+              RSVP / Book for This Night
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. OUR GALLERY (9-Photo Filterable Grid Using All Remaining Photos) -->
+  <section id="gallery" class="py-24 px-6 border-t border-neutral-900 bg-[#0c0c0c]">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Our Gallery</h2>
+        <p class="text-xs md:text-sm text-neutral-400 max-w-lg mx-auto mb-7">
+          Take a peek inside The Spot—from sunlit greenhouse seating and our barrel cellar to fresh oysters, steak frites, and signature pours.
+        </p>
+        <div class="flex justify-center gap-2">
+          <button onclick="filterGallery('all', this)" class="g-tab px-4 py-1.5 rounded-md text-xs font-semibold btn-primary">All</button>
+          <button onclick="filterGallery('interior', this)" class="g-tab px-4 py-1.5 rounded-md text-xs font-semibold bg-neutral-900 text-neutral-400 border border-neutral-800">Interior</button>
+          <button onclick="filterGallery('food', this)" class="g-tab px-4 py-1.5 rounded-md text-xs font-semibold bg-neutral-900 text-neutral-400 border border-neutral-800">Food</button>
+          <button onclick="filterGallery('drinks', this)" class="g-tab px-4 py-1.5 rounded-md text-xs font-semibold bg-neutral-900 text-neutral-400 border border-neutral-800">Drinks</button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4" id="gallery-grid">
+        <div class="g-item group relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-800" data-gcat="interior">
+          <img src="images/patio-greenhouse.jpg" alt="Sunlit Greenhouse Dining Room and Bar" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+            <span class="text-xs font-semibold text-white">Greenhouse Bar &amp; Patio</span>
+          </div>
+        </div>
+
+        <div class="g-item group relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-800" data-gcat="food">
+          <img src="images/oysters-champagne.jpg" alt="Oysters on Ice with Champagne" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+            <span class="text-xs font-semibold text-white">Raw Bar &amp; Champagne</span>
+          </div>
+        </div>
+
+        <div class="g-item group relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-800" data-gcat="interior">
+          <img src="images/barrel-cellar.jpg" alt="Private Barrel Cellar" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+            <span class="text-xs font-semibold text-white">The Barrel Cellar</span>
+          </div>
+        </div>
+
+        <div class="g-item group relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-800" data-gcat="interior">
+          <img src="images/candle-table.jpg" alt="Candlelit Table Setting" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+            <span class="text-xs font-semibold text-white">Candlelit Tables</span>
+          </div>
+        </div>
+
+        <div class="g-item group relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-800" data-gcat="drinks">
+          <img src="images/old-fashioned.jpg" alt="Craft Old Fashioned Cocktail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+            <span class="text-xs font-semibold text-white">Smoked Old Fashioned</span>
+          </div>
+        </div>
+
+        <div class="g-item group relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-800" data-gcat="food">
+          <img src="images/steak-frites.jpg" alt="Seared Steak and Crispy Frites" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+            <span class="text-xs font-semibold text-white">Prime Steak Frites</span>
+          </div>
+        </div>
+
+        <div class="g-item group relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-800" data-gcat="interior">
+          <img src="images/window-booth.jpg" alt="Intimate Late-Night Window Counter" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+            <span class="text-xs font-semibold text-white">Late-Night Window Seating</span>
+          </div>
+        </div>
+
+        <div class="g-item group relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-800" data-gcat="food">
+          <img src="images/seared-salmon.jpg" alt="Pan-Seared Salmon Fillet" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+            <span class="text-xs font-semibold text-white">Crispy Skin Salmon</span>
+          </div>
+        </div>
+
+        <div class="g-item group relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-800" data-gcat="drinks">
+          <img src="images/coupe-cocktail.jpg" alt="Craft Coupe Cocktail at Bar" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+            <span class="text-xs font-semibold text-white">Signature Coupe Pours</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONTACT & RESERVATIONS (151-153 Bleecker St, New York, NY 10012) -->
+  <section id="contact" class="py-24 px-6 border-t border-neutral-900">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Contact &amp; Reservations</h2>
+        <p class="text-xs md:text-sm text-neutral-400 max-w-lg mx-auto">
+          Make a reservation, inquire about private events in our barrel cellar or greenhouse, or get in touch. We’d love to welcome you to The Spot.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: 2x2 Info Cards + Embedded Google Map -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-[#111111] border border-neutral-800">
+              <p class="text-xs font-bold text-white mb-1">📍 Location</p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=151-153+Bleecker+St+New+York+NY+10012"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs text-neutral-400 hover:text-white transition"
+              >
+                151-153 Bleecker St<br>New York, NY 10012
+              </a>
+            </div>
+            <div class="p-4 rounded-xl bg-[#111111] border border-neutral-800">
+              <p class="text-xs font-bold text-white mb-1">🕒 Hours</p>
+              <p class="text-xs text-neutral-400">Mon–Thu: 11am – 10pm<br>Fri–Sat: 11am – 11pm<br>Sun: 10am – 9pm</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#111111] border border-neutral-800">
+              <p class="text-xs font-bold text-white mb-1">📞 Phone</p>
+              <p class="text-xs text-neutral-400"><a href="tel:2125550199" class="hover:text-white">(212) 555-0199</a><br>For reservations &amp; inquiries</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#111111] border border-neutral-800">
+              <p class="text-xs font-bold text-white mb-1">✉️ Email</p>
+              <p class="text-xs text-neutral-400">info@thespotnyc.com<br>We respond within 24 hours</p>
+            </div>
+          </div>
+
+          <!-- Embedded Map for 151-153 Bleecker St -->
+          <div class="rounded-xl overflow-hidden border border-neutral-800 h-56 bg-neutral-900">
+            <iframe
+              title="151-153 Bleecker St, New York, NY 10012"
+              class="w-full h-full border-0 grayscale contrast-125 opacity-90"
+              loading="lazy"
+              src="https://maps.google.com/maps?q=151-153+Bleecker+St,+New+York,+NY+10012&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Right: Make a Reservation Form -->
+        <div class="lg:col-span-6 bg-[#111111] border border-neutral-800 rounded-xl p-6 md:p-8">
+          <h3 class="text-base font-bold text-white mb-5">Make a Reservation</h3>
+
+          <form action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
+            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY_HERE">
+            <input type="hidden" name="subject" value="New Reservation — The Spot (Bleecker St)">
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] text-neutral-400 mb-1">Name</label>
+                <input type="text" name="name" required class="w-full px-3.5 py-2.5 rounded-md bg-[#090909] border border-neutral-800 text-white text-xs outline-none focus:border-white">
+              </div>
+              <div>
+                <label class="block text-[11px] text-neutral-400 mb-1">Email</label>
+                <input type="email" name="email" required class="w-full px-3.5 py-2.5 rounded-md bg-[#090909] border border-neutral-800 text-white text-xs outline-none focus:border-white">
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] text-neutral-400 mb-1">Phone</label>
+                <input type="tel" name="phone" required class="w-full px-3.5 py-2.5 rounded-md bg-[#090909] border border-neutral-800 text-white text-xs outline-none focus:border-white">
+              </div>
+              <div>
+                <label class="block text-[11px] text-neutral-400 mb-1">Number of Guests</label>
+                <select name="guests" class="w-full px-3.5 py-2.5 rounded-md bg-[#090909] border border-neutral-800 text-white text-xs outline-none focus:border-white">
+                  <option value="2">2 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="6">6 Guests</option>
+                  <option value="8+">8+ Private Table / Cellar</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] text-neutral-400 mb-1">Date</label>
+                <input id="res-date" type="date" name="date" value="2026-12-12" required class="w-full px-3.5 py-2.5 rounded-md bg-[#090909] border border-neutral-800 text-white text-xs outline-none focus:border-white">
+              </div>
+              <div>
+                <label class="block text-[11px] text-neutral-400 mb-1">Time</label>
+                <select name="time" class="w-full px-3.5 py-2.5 rounded-md bg-[#090909] border border-neutral-800 text-white text-xs outline-none focus:border-white">
+                  <option value="6:00 PM">6:00 PM</option>
+                  <option value="7:00 PM" selected>7:00 PM</option>
+                  <option value="8:00 PM">8:00 PM</option>
+                  <option value="9:00 PM">9:00 PM</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-neutral-400 mb-1">Special Requests</label>
+              <textarea id="res-notes" name="message" rows="3" placeholder="Seating preference (Greenhouse, Main Room, Cellar), allergies, or event notes..." class="w-full px-3.5 py-2.5 rounded-md bg-[#090909] border border-neutral-800 text-white text-xs outline-none focus:border-white"></textarea>
+            </div>
+
+            <button type="submit" class="w-full btn-primary text-xs font-bold py-3 rounded-md">
+              Request Reservation
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="py-16 px-6 border-t border-neutral-900 bg-[#070707] text-xs text-neutral-400">
+    <div class="max-w-6xl mx-auto grid sm:grid-cols-2 md:grid-cols-4 gap-10 pb-12 border-b border-neutral-900">
+      <div>
+        <p class="text-sm font-black tracking-[0.2em] uppercase text-white mb-3">THE SPOT</p>
+        <p class="leading-relaxed">Experience the finest cuisine and handcrafted cocktails in the heart of Greenwich Village.</p>
+      </div>
+
+      <div>
+        <p class="text-white font-bold uppercase tracking-wider mb-3">Hours</p>
+        <ul class="space-y-1.5">
+          <li>Mon–Thu: 11am – 10pm</li>
+          <li>Fri–Sat: 11am – 11pm</li>
+          <li>Sunday: 10am – 9pm</li>
+          <li>Happy Hour: 4pm – 7pm Daily</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-white font-bold uppercase tracking-wider mb-3">Contact</p>
+        <ul class="space-y-1.5">
+          <li>
+            <a href="https://www.google.com/maps/search/?api=1&query=151-153+Bleecker+St+New+York+NY+10012" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">
+              151-153 Bleecker St<br>New York, NY 10012
+            </a>
+          </li>
+          <li>Phone: (212) 555-0199</li>
+          <li>Email: info@thespotnyc.com</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-white font-bold uppercase tracking-wider mb-3">Newsletter</p>
+        <p class="mb-3">Subscribe to receive updates on events, special offers, and more.</p>
+        <form action="https://api.web3forms.com/submit" method="POST" class="space-y-2">
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY_HERE">
+          <input type="hidden" name="subject" value="Newsletter Signup — The Spot">
+          <input type="email" name="email" placeholder="Your email" required class="w-full px-3 py-2 rounded-md bg-neutral-900 border border-neutral-800 text-white text-xs outline-none focus:border-white">
+          <button type="submit" class="w-full btn-primary font-bold py-2 rounded-md text-xs">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <p class="text-center text-[11px] text-neutral-600 mt-8">© 2026 The Spot • 151-153 Bleecker St, New York, NY 10012</p>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // 1. Speakeasy Twist Toggle
+    function toggleMode() {
+      const html = document.documentElement;
+      const btn = document.getElementById('mode-btn');
+      if (html.getAttribute('data-mode') === 'classic') {
+        html.setAttribute('data-mode', 'speakeasy');
+        btn.textContent = '✨ Classic Mode';
+      } else {
+        html.setAttribute('data-mode', 'classic');
+        btn.textContent = '🍸 Speakeasy Mode';
+      }
+      renderMenu(currentMenuTab);
+    }
+
+    // 2. Hero Slider (Uses Your Real Photos)
+    const heroSlides = [
+      {
+        img: 'images/coupe-cocktail.jpg',
+        eyebrow: 'Artfully Mixed and Masterfully Served',
+        title: 'CRAFT COCKTAILS',
+        sub: 'Our mixologists create signature drinks using premium spirits and fresh ingredients.'
+      },
+      {
+        img: 'images/steak-frites.jpg',
+        eyebrow: 'Locally Sourced & Fire-Kissed',
+        title: 'SEASONAL PLATES',
+        sub: 'Prime dry-aged cuts, raw bar oysters on ice, and seared coastal dishes crafted fresh daily.'
+      },
+      {
+        img: 'images/candle-table.jpg',
+        eyebrow: '151-153 Bleecker St • Greenwich Village',
+        title: 'THE LOUNGE EXPERIENCE',
+        sub: 'Candlelit tables, sunlit conservatory seating, and our private underground barrel cellar.'
+      }
+    ];
+    let slideIdx = 0;
+
+    function setSlide(idx) {
+      slideIdx = idx;
+      const s = heroSlides[idx];
+      const imgEl = document.getElementById('hero-img');
+      imgEl.style.opacity = '0.2';
+      setTimeout(() => {
+        imgEl.src = s.img;
+        imgEl.style.opacity = '0.5';
+      }, 150);
+      document.getElementById('hero-eyebrow').textContent = s.eyebrow;
+      document.getElementById('hero-title').textContent = s.title;
+      document.getElementById('hero-sub').textContent = s.sub;
+      document.querySelectorAll('.hero-dot').forEach((d, i) => {
+        d.className = i === idx
+          ? 'hero-dot w-5 h-1.5 rounded-full bg-white transition-all'
+          : 'hero-dot w-2 h-1.5 rounded-full bg-neutral-500 hover:bg-neutral-300 transition-all';
+      });
+    }
+    setInterval(() => setSlide((slideIdx + 1) % heroSlides.length), 5500);
+
+    // 3. Menu Tabs
+    const menuData = {
+      starters: [
+        { name: 'Chilled East Coast Oysters', price: '$22', desc: 'Half dozen on crushed ice with champagne mignonette, lemon, and house hot sauce' },
+        { name: 'Truffle Arancini', price: '$14', desc: 'Crispy risotto balls stuffed with wild mushrooms, truffle oil, and parmesan' },
+        { name: 'Tuna Tartare', price: '$18', desc: 'Sushi-grade tuna, avocado, sesame, soy, and crispy wontons' },
+        { name: 'Burrata', price: '$16', desc: 'Heirloom tomatoes, basil oil, aged balsamic, and grilled sourdough' }
+      ],
+      mains: [
+        { name: 'Prime Steak Frites', price: '$42', desc: 'Sliced dry-aged hanger steak, herb finish, and hand-cut crispy frites' },
+        { name: 'Crispy Skin Atlantic Salmon', price: '$32', desc: 'Pan-seared fillet over seasonal zucchini & carrot ribbons with fresh lime' },
+        { name: 'Wild Mushroom Tagliatelle', price: '$28', desc: 'House-made pasta, black truffle cream, pecorino, and chives' },
+        { name: 'Herb-Crusted Rack of Lamb', price: '$44', desc: 'Charred broccolini, rosemary potato fondant, and cabernet reduction' }
+      ],
+      sides: [
+        { name: 'Truffle Parmesan Frites', price: '$11', desc: 'Hand-cut fries with black truffle oil and roasted garlic aioli' },
+        { name: 'Charred Brussels Sprouts', price: '$12', desc: 'With smoked bacon, maple glaze, and toasted hazelnuts' },
+        { name: 'Creamed Spinach', price: '$12', desc: 'Wilted baby spinach, aged gruyère, and toasted breadcrumbs' },
+        { name: 'Grilled Asparagus', price: '$12', desc: 'Charred spears with preserved lemon and shaved parmesan' }
+      ],
+      drinks: [
+        { name: 'Bleecker St. Old Fashioned', price: '$17', desc: 'Small-batch bourbon, demerara, aromatic bitters, orange wheel, and cherry' },
+        { name: 'Golden Passion Coupe', price: '$16', desc: 'Aged rum, fresh passionfruit, citrus, and spiced vanilla' },
+        { name: 'Midnight Espresso Martini', price: '$16', desc: 'Vodka, fresh pulled espresso, coffee liqueur, and vanilla bean' },
+        { name: 'Cellar Reserve Negroni', price: '$19', desc: 'Barrel-aged gin, bitter aperitivo, sweet vermouth — Speakeasy Twist' }
+      ],
+      desserts: [
+        { name: 'Warm Chocolate Lava Cake', price: '$13', desc: 'Molten dark chocolate center with Tahitian vanilla bean gelato' },
+        { name: 'Classic Strawberry Shortcake', price: '$12', desc: 'Whipped mascarpone cream, macerated berries, and vanilla sponge' },
+        { name: 'Espresso Tiramisu', price: '$12', desc: 'Savoiardi soaked in espresso, marsala cream, and cocoa dust' },
+        { name: 'Salted Caramel Crème Brûlée', price: '$11', desc: 'Torched sugar crust with sea salt flakes and shortbread' }
+      ]
+    };
+
+    let currentMenuTab = 'starters';
+
+    function switchMenu(cat, btn) {
+      currentMenuTab = cat;
+      document.querySelectorAll('.m-tab').forEach(b => {
+        b.className = 'm-tab px-4 py-2 rounded-md text-xs font-semibold text-neutral-400 hover:text-white border border-transparent';
+      });
+      btn.className = 'm-tab px-4 py-2 rounded-md text-xs font-semibold bg-neutral-800 text-white border border-neutral-700';
+      renderMenu(cat);
+    }
+
+    function renderMenu(cat) {
+      document.getElementById('menu-grid').innerHTML = menuData[cat].map(item => `
+        <div class="p-5 rounded-xl bg-[#121212] border border-neutral-800 flex justify-between items-start gap-4 hover:border-neutral-600 transition">
+          <div>
+            <h3 class="text-sm font-bold text-white">${item.name}</h3>
+            <p class="text-xs text-neutral-400 mt-1 leading-relaxed">${item.desc}</p>
+          </div>
+          <span class="text-sm font-bold accent-text shrink-0">${item.price}</span>
+        </div>
+      `).join('');
+    }
+
+    // 4. Interactive December 2026 Calendar
+    const decEvents = {
+      12: { title: 'Late-Night Vinyl & Craft Cocktail Session', time: '8:00 PM – 12:00 AM', desc: 'Live vinyl DJ spinning soul & deep house alongside Bleecker St. Old Fashioneds.' },
+      18: { title: 'Live Acoustic Jazz Trio', time: '7:30 PM – 10:30 PM', desc: 'Intimate upright bass, sax, and piano in the main dining room. No cover with dinner.' },
+      19: { title: 'Barrel Cellar Wine & Oyster Tasting', time: '6:30 PM – 9:30 PM', desc: 'Private underground cellar tasting pairing champagne with East Coast oysters.' },
+      24: { title: 'Christmas Eve Candlelight Supper', time: '5:00 PM – 10:00 PM', desc: 'Special prix-fixe holiday dinner and winter reserve wine pairings.' },
+      31: { title: 'New Year’s Eve Speakeasy Countdown', time: '8:00 PM – 1:00 AM', desc: 'Five-course tasting menu, midnight champagne toast, and live DJ.' }
+    };
+
+    let selectedDay = 12;
+
+    function buildCalendar() {
+      const container = document.getElementById('calendar-days');
+      let html = '';
+      for (let b = 0; b < 2; b++) html += '<span></span>';
+      for (let day = 1; day <= 31; day++) {
+        const hasEvent = Boolean(decEvents[day]);
+        const isSelected = day === selectedDay;
+        html += `
+          <button
+            onclick="selectCalendarDay(${day})"
+            class="py-1.5 rounded-md text-xs transition relative ${
+              isSelected
+                ? 'bg-white text-black font-bold'
+                : hasEvent
+                  ? 'text-white font-semibold bg-neutral-800 hover:bg-neutral-700'
+                  : 'text-neutral-500 hover:bg-neutral-900'
+            }"
+          >
+            ${day}
+            ${hasEvent && !isSelected ? '<span class="block w-1 h-1 rounded-full bg-amber-400 mx-auto mt-0.5"></span>' : ''}
+          </button>
+        `;
+      }
+      container.innerHTML = html;
+      renderEventBox(selectedDay);
+    }
+
+    function selectCalendarDay(day) {
+      selectedDay = day;
+      buildCalendar();
+    }
+
+    function renderEventBox(day) {
+      const ev = decEvents[day];
+      document.getElementById('event-date-heading').textContent = `Events for December ${day}, 2026`;
+      const box = document.getElementById('event-detail-box');
+      if (ev) {
+        box.innerHTML = `
+          <p class="text-[11px] uppercase tracking-widest accent-text font-bold mb-1">${ev.time}</p>
+          <h4 class="text-base font-bold text-white mb-2">${ev.title}</h4>
+          <p class="text-xs text-neutral-400 leading-relaxed">${ev.desc}</p>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="text-2xl mb-2">🍸</div>
+          <p class="text-sm font-semibold text-white mb-1">No special ticketed event scheduled</p>
+          <p class="text-xs text-neutral-500">Regular dinner &amp; cocktail lounge service open! Reserve a table or check another highlighted date.</p>
+        `;
+      }
+    }
+
+    function bookSelectedEvent() {
+      const ev = decEvents[selectedDay];
+      const dayStr = String(selectedDay).padStart(2, '0');
+      document.getElementById('res-date').value = `2026-12-${dayStr}`;
+      document.getElementById('res-notes').value = ev ? `Attending: ${ev.title} (${ev.time})` : `Dinner reservation for December ${selectedDay}, 2026.`;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 5. Gallery Filter
+    function filterGallery(cat, btn) {
+      document.querySelectorAll('.g-tab').forEach(b => {
+        b.className = 'g-tab px-4 py-1.5 rounded-md text-xs font-semibold bg-neutral-900 text-neutral-400 border border-neutral-800';
+      });
+      btn.className = 'g-tab px-4 py-1.5 rounded-md text-xs font-semibold btn-primary';
+
+      document.querySelectorAll('.g-item').forEach(item => {
+        item.style.display = (cat === 'all' || item.dataset.gcat === cat) ? 'block' : 'none';
+      });
+    }
+
+    renderMenu('starters');
+    buildCalendar();
+  </script>
+</body>
+</html>
